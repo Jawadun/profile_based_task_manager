@@ -17,7 +17,6 @@ type taskReq struct {
 	Status      string `json:"status"`
 }
 
-// Create Task
 func CreateTaskHandler(db *sql.DB) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		userID := r.Context().Value("user_id").(int)
@@ -48,7 +47,6 @@ func CreateTaskHandler(db *sql.DB) http.HandlerFunc {
 	}
 }
 
-// List tasks (only user’s tasks)
 func ListTasksHandler(db *sql.DB) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		userID := r.Context().Value("user_id").(int)
@@ -78,7 +76,6 @@ func ListTasksHandler(db *sql.DB) http.HandlerFunc {
 	}
 }
 
-// Get single task
 func GetTaskHandler(db *sql.DB) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		userID := r.Context().Value("user_id").(int)
@@ -106,7 +103,6 @@ func GetTaskHandler(db *sql.DB) http.HandlerFunc {
 	}
 }
 
-// Update task
 func UpdateTaskHandler(db *sql.DB) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		userID := r.Context().Value("user_id").(int)
@@ -137,7 +133,6 @@ func UpdateTaskHandler(db *sql.DB) http.HandlerFunc {
 	}
 }
 
-// Delete task
 func DeleteTaskHandler(db *sql.DB) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		userID := r.Context().Value("user_id").(int)
@@ -158,7 +153,6 @@ func DeleteTaskHandler(db *sql.DB) http.HandlerFunc {
 	}
 }
 
-// Admin-only: list all tasks
 func AdminListAllTasksHandler(db *sql.DB) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		role := r.Context().Value("role").(string)

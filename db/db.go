@@ -20,7 +20,7 @@ func Init() {
         log.Fatal("Cannot ping DB:", err)
     }
 
-    // Create tables if they don't exist
+    
     _, err = DB.Exec(`
         CREATE TABLE IF NOT EXISTS users (
             id SERIAL PRIMARY KEY,
